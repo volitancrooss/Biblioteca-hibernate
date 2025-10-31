@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC 
+    "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping package="com.alexander.biblioteca.entidades">
+    <class name="Libro" table="libro">
+        <id name="id" column="id">
+            <generator class="identity"/>
+        </id>
+        
+        <property name="titulo" column="titulo" type="string" length="200" not-null="true"/>
+        <property name="isbn" column="isbn" type="string" length="20" unique="true"/>
+        <property name="anioPublicacion" column="anio_publicacion" type="integer"/>
+        
+        <many-to-one name="autor" class="Autor" column="autor_id" not-null="true"/>
+    </class>
+</hibernate-mapping>
